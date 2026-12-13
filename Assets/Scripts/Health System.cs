@@ -34,10 +34,6 @@ public class HealthSystem : MonoBehaviour, IDamageable
         {
             if (deathSounds != null) SoundManager.Instance.PlayRandomSounds(deathSounds);
             onDeath?.Invoke();
-            if (gameObject.CompareTag("Enemy"))
-            {
-                Inventory.Instance.AddCoins(deathCoins);
-            }
         }
     }
 

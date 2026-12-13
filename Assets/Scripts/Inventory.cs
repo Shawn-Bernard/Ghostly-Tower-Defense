@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Events;
 
 public class Inventory : MonoBehaviour
 {
@@ -13,21 +14,17 @@ public class Inventory : MonoBehaviour
     [SerializeField] private float towerPlacementDistance;
     [SerializeField] private GameState gameplayState;
     [SerializeField] private StringEvent towersStringEvent;
-    private int currentCoins;
+    [SerializeField] private int currentCoins;
     [SerializeField] private int startingCoins;
     [SerializeField] private int maxCoins;
-    public static Inventory Instance { get; private set; }
+    [SerializeField] private intEvent rewardEvent;
+    [SerializeField] private UnityEvent<int> onCoinChange;
 
     private void Awake()
     {
-        if (Instance != null && Instance != this)
-        {
-            Destroy(gameObject);
-            return;
-        }
-        Instance = this;
         activeTowers = new List<Tower>();
         currentCoins = startingCoins;
+        onCoinChange?.Invoke(currentCoins);
     }
 
     private void Update()
@@ -66,6 +63,8 @@ public class Inventory : MonoBehaviour
     {
         if (loadout == null) return;
         Weapon selectableToPlace = loadout[slotNumber];
+
+        if (selectableToPlace.GetCost() > currentCoins) return;
 
         if (activeTowers.Count <= maxTowerCount && currentCoins >= selectableToPlace.GetCost())
         {
@@ -107,17 +106,20 @@ public class Inventory : MonoBehaviour
     }
     private void RemoveTower(Tower tower)
     {
+        AddCoins(tower.GetCost());
         activeTowers.Remove(tower);
     }
 
     public void AddCoins(int amount)
     {
         currentCoins = Mathf.Clamp(currentCoins + amount, 0, maxCoins);
+        onCoinChange?.Invoke(currentCoins);
     }
 
     public void TakeOutCoins(int amount)
     {
         currentCoins = Mathf.Clamp(currentCoins - amount, 0, maxCoins);
+        onCoinChange?.Invoke(currentCoins);
     }
 
     public int GetCurrentCoins()
@@ -149,6 +151,8 @@ public class Inventory : MonoBehaviour
 
         towerEvent.registerEvent += AddTower;
         towerEvent.unregisterEvent += RemoveTower;
+
+        rewardEvent.gameEvent += AddCoins;
     }
 
     private void OnDisable()
@@ -158,5 +162,7 @@ public class Inventory : MonoBehaviour
 
         towerEvent.registerEvent -= AddTower;
         towerEvent.unregisterEvent -= RemoveTower;
+
+        rewardEvent.gameEvent -= AddCoins;
     }
 }

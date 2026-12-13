@@ -1,0 +1,16 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a666a641644369944b05c1be455ec956, type: 3}
+  m_Name: AOE Data
+  m_EditorClassIdentifier: Assembly-CSharp::WeaponData
+  slotSprite: {fileID: -1290855366162983238, guid: 9359e96e511c9274e91069871e847f11, type: 3}
+  coinCost: 130

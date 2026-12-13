@@ -16,7 +16,7 @@ public class GameplayMenu : MonoBehaviour
 
     private void Update()
     {
-        coinInfo.text = $"Coins : {Inventory.Instance.GetCurrentCoins()}";
+        //coinInfo.text = $"Coins : {Inventory.Instance.GetCurrentCoins()}";
     }
     private void SetBaseHealthText(string health)
     {
@@ -31,6 +31,11 @@ public class GameplayMenu : MonoBehaviour
     private void SetRoundText(string currentRound, string totalRounds)
     {
         roundInfo.text = $"Round {currentRound}/{totalRounds}";
+    }
+
+    public void SetCoinCount(int currentCoins)
+    {
+        coinInfo.text = $"Coins : {currentCoins}";
     }
 
     private void OnEnable()

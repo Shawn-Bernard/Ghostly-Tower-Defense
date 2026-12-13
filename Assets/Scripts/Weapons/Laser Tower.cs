@@ -7,7 +7,7 @@ public class LaserTower : Tower
 
     protected override void PerformAttack()
     {
-        if (target == null || !isPlaced)
+        if (target == null || currentState != WeaponState.active)
             return;
 
         Collider2D[] hits = Physics2D.OverlapAreaAll(

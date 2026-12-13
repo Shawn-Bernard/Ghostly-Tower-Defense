@@ -98,3 +98,19 @@ MonoBehaviour:
   towersStringEvent: {fileID: 11400000, guid: 4f0be09321d3985478615e5731245e55, type: 2}
   startingCoins: 200
   maxCoins: 1000
+  rewardEvent: {fileID: 11400000, guid: 8e8d611dbeea4d04a96fdf1e774ba969, type: 2}
+  onCoinChange:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 0}
+        m_TargetAssemblyTypeName: GameplayMenu, Assembly-CSharp
+        m_MethodName: SetCoinCount
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2

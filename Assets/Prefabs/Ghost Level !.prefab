@@ -127,6 +127,7 @@ GameObject:
   - component: {fileID: 3882309267884952138}
   - component: {fileID: 6573900672179020673}
   - component: {fileID: 7017618783356497510}
+  - component: {fileID: -2173119802904394202}
   m_Layer: 0
   m_Name: Ghost Level !
   m_TagString: Enemy
@@ -170,6 +171,12 @@ MonoBehaviour:
   waypointEvent: {fileID: 11400000, guid: 8eb43d352fd1f7e43b9150fa303a553a, type: 2}
   ghostEvent: {fileID: 11400000, guid: 67b698e8915f8fb40bb512e7c7297f8c, type: 2}
   gameplayState: {fileID: 11400000, guid: 3b36647d518becb4e9836c1078e316af, type: 2}
+  deathCoins: 5
+  rewardEvent: {fileID: 11400000, guid: 8e8d611dbeea4d04a96fdf1e774ba969, type: 2}
+  spriteRenderer: {fileID: 0}
+  flashTime: 0
+  feedbackFlashCount: 0
+  feedbackColor: {r: 0, g: 0, b: 0, a: 0}
 --- !u!50 &3882309267884952138
 Rigidbody2D:
   serializedVersion: 5
@@ -252,6 +259,18 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 3979777220852619386}
         m_TargetAssemblyTypeName: Ghost, Assembly-CSharp
+        m_MethodName: Reward
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 3979777220852619386}
+        m_TargetAssemblyTypeName: Ghost, Assembly-CSharp
         m_MethodName: DestroySelf
         m_Mode: 1
         m_Arguments:
@@ -264,8 +283,40 @@ MonoBehaviour:
         m_CallState: 2
   onDamageTaken:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: -2173119802904394202}
+        m_TargetAssemblyTypeName: SpriteEffects, Assembly-CSharp
+        m_MethodName: ColorEffect
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   damagedSounds: []
   deathSounds:
   - {fileID: 8300000, guid: 6fb5d450e93058548af350fec9b69cfc, type: 3}
   deathCoins: 5
+--- !u!114 &-2173119802904394202
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6460494626266534436}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3ebaa7a58e9856848adcff034af0870f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SpriteEffects
+  usingFlash: 1
+  flashMaterial: {fileID: 2100000, guid: 371d4bc7f168af74fbabfb2dc862df29, type: 2}
+  changeWaitTime: 0.2
+  spriteColorEffect:
+  - {r: 1, g: 1, b: 1, a: 1}
+  - {r: 1, g: 0.19345698, b: 0, a: 1}
+  usingForLoop: 1
+  loopCount: 2

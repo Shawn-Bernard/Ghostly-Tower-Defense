@@ -33,9 +33,10 @@ public class Tower : Weapon
 
     private void HandleAnimation()
     {
+        if (currentState != WeaponState.active) return;
         if (target != null)
         {
-            if (!target.activeInHierarchy || !isPlaced) target = null;
+            if (currentState != WeaponState.active) target = null;
 
             direction = (transform.position - target.transform.position).normalized;
 
@@ -50,7 +51,7 @@ public class Tower : Weapon
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        if (!isPlaced) return;
+        if (currentState != WeaponState.active) return;
 
         if (collision.CompareTag("Enemy"))
         {
@@ -66,12 +67,12 @@ public class Tower : Weapon
 
     private void OnTriggerExit2D(Collider2D collision)
     {
-        if (!isPlaced) return;
 
         if (collision.CompareTag("Enemy"))
         {
             targets.Remove(collision.gameObject);
 
+            
             // If the target left area, find a new one
             if (collision.gameObject == target)
             {
@@ -97,7 +98,7 @@ public class Tower : Weapon
 
     protected virtual void PerformAttack()
     {
-        
+        if (currentState != WeaponState.active) return;
     }
     /// <summary>
     /// Starts shoot and waits for cooldown = attack rate and checks for new targets 
@@ -130,7 +131,7 @@ public class Tower : Weapon
     /// </summary>
     private void FindClosestTarget()
     {
-        if (targets == null || targets.Count == 0) return;
+        if (targets == null || targets.Count == 0 || currentState != WeaponState.active) return;
 
         
         targets.RemoveAll(target => !target.activeInHierarchy);

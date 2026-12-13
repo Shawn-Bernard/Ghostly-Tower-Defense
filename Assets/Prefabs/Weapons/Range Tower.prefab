@@ -84,6 +84,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5367500239f5d854083ed32f6f596a11, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RangeTower
+  weaponData: {fileID: 11400000, guid: 03dbd207b8a4a3b4d9aeaa0e202d81b5, type: 2}
   coinCost: 75
   onSelectedWeapon:
     m_PersistentCalls:

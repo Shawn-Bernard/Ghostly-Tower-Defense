@@ -20,22 +20,22 @@ public class Waypoints : MonoBehaviour
 
     private void OnEnable()
     {
-        waypointEvent.gameEvent += GetWaypoint;
+        waypointEvent.onGetWaypoint += GetWaypoint;
     }
 
     private void OnDisable()
     {
-        waypointEvent.gameEvent -= GetWaypoint;
+        waypointEvent.onGetWaypoint -= GetWaypoint;
     }
 
-    private void GetWaypoint(int index, Action<Vector2> returnWaypoint)
+    private Vector2 GetWaypoint(int index)
     {
         if (index < 0 || index >= waypoints.Count)
         {
-            return;
+            return Vector2.zero;
         }
 
-        returnWaypoint?.Invoke(waypoints[index]);
+        return waypoints[index];
     }
 
     private void AddWaypoints()

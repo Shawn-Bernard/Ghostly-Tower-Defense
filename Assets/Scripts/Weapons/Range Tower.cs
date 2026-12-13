@@ -6,7 +6,8 @@ public class RangeTower : Tower
 
     protected override void PerformAttack()
     {
-        if (target == null || !isPlaced) return;
+        base.PerformAttack();
+        if (target == null) return;
 
         if (!target.activeInHierarchy)
         {

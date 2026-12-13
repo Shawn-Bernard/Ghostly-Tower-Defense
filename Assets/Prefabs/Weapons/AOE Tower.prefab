@@ -327,6 +327,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a98b8607d4d536543ac17408464e0de9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AoETower
+  weaponData: {fileID: 11400000, guid: d54d1924cc220ac48a6462dceb6e046d, type: 2}
   coinCost: 135
   onSelectedWeapon:
     m_PersistentCalls:

@@ -20,7 +20,7 @@ public class Trap : Weapon
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        if (!isPlaced) return;
+        if (currentState != WeaponState.active) return;
         if (charges == 0) return;
 
         if (collision.CompareTag("Enemy"))
